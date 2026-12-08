@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ເຖິງຄົນພິເສດຂອງອ້າຍ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 100%);
+        }
+        /* เอฟเฟกต์หัวใจลอยในหน้าสุดท้าย */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 24px;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.8;
+            z-index: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- กล่องหลักของเว็บ -->
+    <div id="app-card" class="relative z-10 bg-white/90 backdrop-blur-md rounded-3xl shadow-xl p-6 sm:p-8 max-w-md w-full text-center border border-pink-100 transition-all duration-300">
+        
+        <!-- หน้าเริ่มต้น (Intro) -->
+        <div id="screen-intro">
+            <div class="text-5xl mb-4 animate-bounce">💌</div>
+            <h1 class="text-2xl font-semibold text-pink-600 mb-2">ມີບົດທົດສອບສັ້ນໆມາໃຫ້ເຮັດ</h1>
+            <p class="text-gray-600 text-sm mb-6">Love youuu</p>
+            <button onclick="startQuiz()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-6 rounded-2xl shadow-md transition transform active:scale-95">
+                ອ້າຍມີຄຳຖາມມາຖາມເຈົ້າ✨
+            </button>
+        </div>
+
+        <!-- หน้าคำถาม (Quiz) -->
+        <div id="screen-quiz" class="hidden">
+            <div class="flex justify-between items-center text-xs text-pink-400 font-semibold mb-3">
+                <span id="question-progress"> 1 / 4</span>
+                <span>💕 Love Quiz</span>
+            </div>
+            <!-- ใส่รูปภาพประกอบคำถาม (เปลี่ยนลิงก์รูปได้) -->
+            <img id="question-img" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="cute" class="w-36 h-36 object-cover mx-auto rounded-2xl mb-4 shadow-sm">
+            
+            <h2 id="question-text" class="text-xl font-semibold text-gray-800 mb-5">ຄຳຖາມ...</h2>
+            <div id="options-container" class="space-y-3">
+                <!-- ตัวเลือกจะถูกสร้างอัตโนมัติด้วย JS -->
+            </div>
+            <p id="feedback-text" class="text-sm text-pink-500 mt-4 h-5 font-medium"></p>
+        </div>
+
+        <!-- หน้าจุดพีค (Climax - ปุ่มวิ่งหนี) -->
+        <div id="screen-climax" class="hidden">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" alt="please" class="w-40 h-40 object-cover mx-auto rounded-2xl mb-4">
+            <h2 class="text-2xl font-semibold text-pink-600 mb-2">ຄຳຖາມສຸດທ້າຍທີ່ສຳຄັນທີ່ສຸດ...</h2>
+            <p class="text-gray-700 text-lg mb-6 font-medium"> ເປັນແຟນນຳອ້າຍບໍ່ </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 min-h-[100px] relative">
+                <button id="btn-yes" onclick="showEnding()" class="bg-pink-500 hover:bg-pink-600 text-white font-semibold py-3 px-8 rounded-2xl shadow-lg transition-all duration-200 z-20">
+                    ເປັນແຟນກັນບໍ່ ❤️
+                </button>
+                <button id="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()" class="bg-gray-200 text-gray-600 font-medium py-2 px-5 rounded-2xl text-sm transition-all duration-150">
+                    ບໍ່ເປັນ
+                </button>
+            </div>
+        </div>
+
+        <!-- หน้าจบ (Ending - บอกรัก) -->
+        <div id="screen-ending" class="hidden">
+            <div class="w-56 h-44 mx-auto mb-4 rounded-2xl overflow-hidden border-4 border-pink-400 shadow-lg">
+               <img src="images/love.JPG" alt="Our Photo" class="w-full h-full object-cover object-top">
+            </div>
+            <h1 class="text-2xl font-semibold text-pink-600 mb-3">ເຢ້!!! Love You💖</h1>
+            <p class="text-gray-700 text-sm leading-relaxed mb-5 bg-pink-50 p-4 rounded-2xl">
+                "ຂອບເຈີເນີ້ທີ່ອີຫຼ້າຍອມລົມນຳອ້າຍ ອ້າຍຈິພະຍາຍາມບໍ່ເອັດເຫີ້ເຈົ້າຜິດຫວັງ ແລະ ເສຍໃຈ ອ້າຍສັນຍາຈິຮັກດຽວອີຫຼ້າ ຈິບໍ່ເຫີ້ມີມືທີສອງ ຫຼື ສາມ. ເຈົ້າກະຟັັງຄວາມອ້າຍແນ່ເນີ ຢ່າວ່າຍາກຫຼາຍ ສຳຄັນທີ່ຢ່າດ່າຢ່າວິນເສີ່ອ້າຍຫຼາຍ ອ້າຍບໍ່ຮູ້ງໍ້ກໍ555
+                ຄຽດກະຢ່າມິດເສີ່ອ້າຍເຫີ້ເວົ້າມາຕົງໆ ແກ້ໄຂບັນຫານຳດຽວ ບໍ່ເຫີ້ຫຼ້າຄິດໄປເອງ ໂອເຄບໍ່"
+            </p>
+            <div class="text-xs text-pink-400">ອ້າຍຮັກອີຫຼ້າຫຼາຍເນີຈຸບໆ</div>
+        </div>
+
+    </div>
+
+    <script>
+        // ================= ตั้งค่าคำถามตรงนี้ =================
+        const quizData = [
+            {
+                question: "ຈື່ມື້ລ່າສູດທີ່ເຮົາເລີ້ມລົມກັນໄດ້ບໍ່ ທີເທົ່າໃດ?",
+                image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/cLS1cfxvGOPVpf9g3y/giphy.gif",
+                options: [
+                    { text: "ທີ30", correct: true, reply: "ຖືກຕ້ອງແລ້ວ ເກັ່ງທີ່ສຸດເລີຍ" },
+                    { text: "ທີ29", correct: false, reply: "ບໍ່ຖືກ" },
+                    { text: "ທີ28", correct: false, reply: "ບໍ່ຖືກ" }
+                ]
+            },
+            {
+                question: "ຈື່ເຫດການທີ່ເຮັດໃຫ້ເຮົາໄດ້ມາລົມດຽວບໍ່?",
+                image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3oEjI4sFlp73fvEYgw/giphy.gif",
+                options: [
+                    { text: "ອ້າຍແຊັດຫາເຈົ້າ", correct: false, reply: "ບໍ່ຖືກ ເຈົ້າຈື່ຜິດ" },
+                    { text: "ເຈົ້າຊວນອ້າຍໄປອີ້ນ", correct: false, reply: "ອັນນີ້ກາບໍ່ແມ່ນ" },
+                    { text: "ເຈົ້າໂທຫາບັກອ້ວນບໍ່ໄດ້ ລະໂທຫາອ້າຍໃຫ້ເອົາເຄືື່ອງໄປໃຫ້", correct: true, reply: "ຂໍ້ນີ້ຖືກຕ້ອງທີ່ສຸດ Lovee " }
+                ]
+            },
+            {
+                question: "ເຈົ້າຄິດວ່າອ້າຍຈິຕາມຈີບເຈົ້າໄດ້ດົນຊຳ່ເລີຶື?",
+                image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l4pTdcifPZLpDjL1e/giphy.gif",
+                options: [
+                    { text: "ເລື້ອຍໆ", correct: false, reply: "ເກືອບຖືກ ແຕ່ບໍ່ແມ່ນ" },
+                    { text: "ບໍ່ດົນດຽວອ້າຍກະເບື່ອລະເຊົາ", correct: false, reply: "ເຮັ່ງແລ້ວ ບໍ່ຖືກເລີຍ" },
+                    { text: "ຈິຕາມຈີບຕະຫຼອດຈົນເຈົ້າຍອມ", correct: true, reply: "ຂໍ້ນີ້ຖືກຕ້ອງທີ່ສຸດ Baby" }
+                ]
+            },
+            {
+                question: "ເຈົ້າຢາກເປັນແຟນອ້າຍບໍ່?",
+                image: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW54Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/cLS1cfxvGOPVpf9g3y/giphy.gif",
+                options: [
+                    { text: "ບໍ່", correct: false, reply: "ແທ້ຫວາ ເສຍໃຈເດ" },
+                    { text: "ເປັນ", correct: true, reply: "ເຢ້ ອ້າຍຖ້າຄຳນິມາຕະຫຼອດ" }
+                ]
+            }
+        ];
+        // ====================================================
+
+        let currentQuestion = 0;
+        let yesScale = 1;
+
+        function startQuiz() {
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            document.getElementById('question-progress').innerText = `ຂໍ້ທີ ${currentQuestion + 1} / ${quizData.length}`;
+            document.getElementById('question-text').innerText = data.question;
+            document.getElementById('question-img').src = data.image;
+            document.getElementById('feedback-text').innerText = "";
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt.text;
+                btn.className = "w-full bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 font-medium py-3 px-4 rounded-xl transition duration-200 text-left";
+                btn.onclick = () => handleAnswer(opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(option) {
+            const feedback = document.getElementById('feedback-text');
+            feedback.innerText = option.reply;
+
+            if (option.correct) {
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < quizData.length) {
+                        loadQuestion();
+                    } else {
+                        document.getElementById('screen-quiz').classList.add('hidden');
+                        document.getElementById('screen-climax').classList.remove('hidden');
+                    }
+                }, 1000);
+            }
+        }
+
+        // ลูกเล่นปุ่ม "ไม่รัก" วิ่งหนี และปุ่ม "รัก" ขยายใหญ่ขึ้น
+        function moveNoButton() {
+            const btnNo = document.getElementById('btn-no');
+            const btnYes = document.getElementById('btn-yes');
+
+            // สุ่มตำแหน่งใหม่ภายในกรอบหน้าจอ
+            const maxX = window.innerWidth - btnNo.offsetWidth - 40;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 40;
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            // ขยายปุ่มรักให้ใหญ่ขึ้นเรื่อยๆ
+            yesScale += 0.25;
+            btnYes.style.transform = `scale(${yesScale})`;
+        }
+
+        function showEnding() {
+            document.getElementById('screen-climax').classList.add('hidden');
+            document.getElementById('btn-no').classList.add('hidden');
+            document.getElementById('screen-ending').classList.remove('hidden');
+            createHearts();
+        }
+
+        // สร้างหัวใจลอยขึ้นเต็มจอ
+        function createHearts() {
+            const emojis = ['❤️', '💖', '💕', '🥰', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
